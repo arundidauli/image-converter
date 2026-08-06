@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BrowserConvert
+
+Free image converter that runs **100% in your browser**. Convert images to **WEBP, PNG, or JPEG** with quality control — no uploads, no servers, fully private.
+
+🔗 **Live site:** https://arundidauli.github.io/image-converter/
+
+## Features
+
+- Convert JPG, PNG, WEBP (and GIF input) to WEBP, PNG, or JPEG
+- Adjustable quality slider (disabled for lossless PNG)
+- Real conversion via the Canvas API — files never leave your device
+- Original + converted size comparison with % saved
+- Share button: native share sheet (shares the converted image directly on mobile), copy link, and social links (X, Facebook, LinkedIn, WhatsApp, Telegram, Email)
+- Deep-linkable settings — shared links like `?to=png&quality=90` pre-select format and quality
+- SEO-ready: rich metadata, Open Graph/Twitter cards, JSON-LD, sitemap, robots.txt, generated OG image
+
+## Tech Stack
+
+- [Next.js](https://nextjs.org) (App Router, static export) + TypeScript
+- [Tailwind CSS](https://tailwindcss.com)
+- [react-dropzone](https://react-dropzone.js.org)
+- [lucide-react](https://lucide.dev) icons
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000/image-converter](http://localhost:3000/image-converter) (the app is served under the `basePath`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Script               | Description                                        |
+| -------------------- | -------------------------------------------------- |
+| `npm run dev`        | Start the dev server                               |
+| `npm run build`      | Generate the static export into `out/`             |
+| `npm run lint`       | Run ESLint                                         |
+| `npm run generate:og`| Regenerate `public/og.png` (runs automatically on build) |
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+app/                 # Next.js App Router (layout, metadata, page)
+components/          # ImageConverter, Dropzone, Settings, ResultPanel, ShareButton
+lib/                 # convertImage.ts (canvas conversion), site.ts (SEO config)
+public/              # og.png, robots.txt, sitemap.xml, icons
+scripts/             # generate-og.mjs (OG image generator)
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Configuration
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Site URL and branding live in `lib/site.ts`. Override the URL at build time:
 
-## Deploy on Vercel
+```bash
+NEXT_PUBLIC_SITE_URL=https://arundidauli.github.io/image-converter npm run build
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+`basePath` defaults to `/image-converter` for GitHub Pages project sites — override with `NEXT_PUBLIC_BASE_PATH` if you deploy elsewhere.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment
+
+The app builds to a fully static export (`output: "export"`) in `out/`. Deploy that directory to any static host:
+
+- **GitHub Pages:** run `npm run build`, then publish the `out/` directory (e.g., via a GitHub Actions workflow or by pushing the contents of `out/` to `gh-pages`).
+- **Vercel / Netlify / any CDN:** point the host at the `out/` folder.
+
+The postbuild step writes `out/.nojekyll` automatically so GitHub Pages serves `_next/` assets correctly.
