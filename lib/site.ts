@@ -1,9 +1,9 @@
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? 'https://arundidauli.github.io/image-converter';
 
-export const SITE_NAME = 'BrowserConvert';
+export const SITE_NAME = 'Image Converter';
 
-export const SITE_TITLE = 'BrowserConvert — Free Image Converter (WEBP, PNG, JPEG)';
+export const SITE_TITLE = 'Image Converter — Free, Private, Client-Side (WEBP, PNG, JPEG)';
 
 export const SITE_DESCRIPTION =
   'Free online image converter. Convert images to WEBP, PNG, or JPEG directly in your browser — no uploads, no servers, fully private, unlimited conversions.';

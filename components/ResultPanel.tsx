@@ -52,8 +52,8 @@ export default function ResultPanel({ converted, originalSize, format, shareUrl 
 
           <div className="mt-3">
             <ShareButton
-              title="BrowserConvert — Free Image Converter"
-              text="I converted an image to WEBP/PNG/JPEG in my browser with BrowserConvert. No uploads, fully private."
+              title="Image Converter — Free Image Converter"
+              text="I converted an image to WEBP/PNG/JPEG in my browser with Image Converter. No uploads, fully private."
               url={shareUrl}
               fileUrl={converted.url}
               fileName={`converted-image.${format}`}

@@ -43,7 +43,7 @@ export const metadata: Metadata = {
         url: `${SITE_URL}/og.png`,
         width: 1200,
         height: 630,
-        alt: "BrowserConvert — Convert images to WEBP, PNG, or JPEG in your browser",
+        alt: "Image Converter — Convert images to WEBP, PNG, or JPEG in your browser",
       },
     ],
   },

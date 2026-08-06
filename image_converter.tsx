@@ -107,7 +107,7 @@ export default function ImageConverter() {
               <RefreshCw className="w-6 h-6 text-white" />
             </div>
             <h1 className="text-2xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-200 to-slate-400">
-              BrowserConvert
+              Image Converter
             </h1>
           </div>
           <nav className="hidden sm:flex gap-8 text-sm font-semibold text-slate-400">

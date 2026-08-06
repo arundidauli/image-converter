@@ -104,7 +104,7 @@ export default function ImageConverter() {
               <RefreshCw className="w-6 h-6 text-white" />
             </div>
             <h1 className="text-2xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-200 to-slate-400">
-              BrowserConvert
+              Image Converter
             </h1>
           </div>
           <nav className="hidden sm:flex gap-8 text-sm font-semibold text-slate-400">
@@ -113,7 +113,7 @@ export default function ImageConverter() {
             <a href="#" className="hover:text-fuchsia-400 transition-colors">About</a>
           </nav>
           <ShareButton
-            title="BrowserConvert — Free Image Converter"
+            title="Image Converter — Free Image Converter"
             text="Convert images to WEBP, PNG, or JPEG free, right in your browser. No uploads, fully private."
             url={shareUrl}
             variant="icon"
@@ -221,6 +221,30 @@ export default function ImageConverter() {
           </div>
         </div>
       </main>
+
+      <footer className="relative z-10 border-t border-white/10 bg-black/30 backdrop-blur-xl">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="bg-gradient-to-br from-violet-500 to-fuchsia-500 p-1.5 rounded-lg">
+              <RefreshCw className="w-4 h-4 text-white" />
+            </div>
+            <span className="text-sm font-bold text-white">Image Converter</span>
+          </div>
+          <p className="text-sm text-slate-500">
+          <p className="text-sm text-slate-500">
+            © {new Date().getFullYear()} · Developed by{' '}
+            <a
+              href="https://github.com/arundidauli"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-fuchsia-400 font-semibold hover:text-fuchsia-300 transition-colors"
+            >
+              arundidauli
+            </a>
+          </p>
+          </p>
+        </div>
+      </footer>
     </div>
   );
 }
