@@ -1,5 +1,7 @@
 export type ImageFormat = 'png' | 'jpeg' | 'webp';
 
+export const IMAGE_FORMATS: ImageFormat[] = ['png', 'jpeg', 'webp'];
+
 export interface SelectedFile {
   file: File;
   preview: string;
@@ -11,7 +13,7 @@ export interface ConvertedImage {
   size: number;
 }
 
-const MIME: Record<ImageFormat, string> = {
+export const MIME: Record<ImageFormat, string> = {
   png: 'image/png',
   jpeg: 'image/jpeg',
   webp: 'image/webp',

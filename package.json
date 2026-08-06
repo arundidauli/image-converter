@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "generate:og": "node scripts/generate-og.mjs",
+    "prebuild": "node scripts/generate-og.mjs",
     "build": "next build",
     "postbuild": "touch out/.nojekyll",
     "start": "next start",

@@ -73,9 +73,10 @@ export default function Dropzone({ file, isDragActive, isDragReject, getRootProp
             backgroundPosition: '0 0, 10px 0, 10px -10px, 0px 10px',
           }}
         />
+        {/* eslint-disable-next-line @next/next/no-img-element -- blob object URLs cannot go through the Next image optimizer */}
         <img
           src={file.preview}
-          alt="Preview"
+          alt={`Original image: ${file.file.name}`}
           className="max-w-full max-h-[400px] object-contain relative z-10 drop-shadow-2xl"
         />
       </div>

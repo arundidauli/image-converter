@@ -2,15 +2,17 @@
 
 import { Download } from 'lucide-react';
 import type { ConvertedImage, ImageFormat } from '@/lib/convertImage';
-import { formatBytes } from '@/lib/convertImage';
+import { formatBytes, MIME } from '@/lib/convertImage';
+import ShareButton from './ShareButton';
 
 interface ResultPanelProps {
   converted: ConvertedImage | null;
   originalSize: number;
   format: ImageFormat;
+  shareUrl: string;
 }
 
-export default function ResultPanel({ converted, originalSize, format }: ResultPanelProps) {
+export default function ResultPanel({ converted, originalSize, format, shareUrl }: ResultPanelProps) {
   return (
     <div className={`bg-gradient-to-b from-black/20 to-black/40 p-6 lg:p-10 transition-all duration-500 ease-in-out border-t border-white/5 relative overflow-hidden ${converted ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0 py-0 border-t-0'}`}>
       {converted && (
@@ -47,6 +49,18 @@ export default function ResultPanel({ converted, originalSize, format }: ResultP
             <Download className="w-6 h-6" />
             Download {format.toUpperCase()}
           </a>
+
+          <div className="mt-3">
+            <ShareButton
+              title="BrowserConvert — Free Image Converter"
+              text="I converted an image to WEBP/PNG/JPEG in my browser with BrowserConvert. No uploads, fully private."
+              url={shareUrl}
+              fileUrl={converted.url}
+              fileName={`converted-image.${format}`}
+              fileType={MIME[format]}
+              variant="full"
+            />
+          </div>
         </>
       )}
     </div>
