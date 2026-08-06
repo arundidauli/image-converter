@@ -1,4 +1,4 @@
-# BrowserConvert
+# Image Converter
 
 Free image converter that runs **100% in your browser**. Convert images to **WEBP, PNG, or JPEG** with quality control — no uploads, no servers, fully private.
 
