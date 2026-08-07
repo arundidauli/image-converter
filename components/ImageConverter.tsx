@@ -139,7 +139,7 @@ export default function ImageConverter() {
               </div>
 
               <div className="lg:col-span-4 relative flex flex-col bg-black/20 lg:min-h-0 lg:overflow-hidden">
-                <div className="p-5 sm:p-7 pb-3 flex-1 lg:min-h-0 flex flex-col overflow-hidden">
+                <div className="p-5 sm:p-7 pb-3 flex-1 lg:min-h-0 flex flex-col overflow-y-auto overscroll-contain">
                   <Settings
                     format={targetFormat}
                     quality={quality}
