@@ -78,6 +78,8 @@ const jsonLd = {
   },
   featureList: [
     "Convert images to WEBP, PNG, or JPEG",
+    "Resize images by percentage or exact dimensions",
+    "Compress images with adjustable quality",
     "100% client-side, no file uploads",
     "Fully private and secure",
     "Unlimited free conversions",

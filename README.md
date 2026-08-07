@@ -1,12 +1,14 @@
 # Image Converter
 
-Free image converter that runs **100% in your browser**. Convert images to **WEBP, PNG, or JPEG** with quality control — no uploads, no servers, fully private.
+Free image converter **and resizer** that runs **100% in your browser**. Convert and resize images to **WEBP, PNG, or JPEG** with quality control — no uploads, no servers, fully private.
 
 🔗 **Live site:** https://arundidauli.github.io/image-converter/
 
 ## Features
 
 - Convert JPG, PNG, WEBP (and GIF input) to WEBP, PNG, or JPEG
+- Resize by percentage (1–200%) or exact width × height dimensions
+- Maintain-aspect-ratio option for dimension resizing
 - Adjustable quality slider (disabled for lossless PNG)
 - Real conversion via the Canvas API — files never leave your device
 - Original + converted size comparison with % saved
@@ -44,7 +46,7 @@ Open [http://localhost:3000/image-converter](http://localhost:3000/image-convert
 ```
 app/                 # Next.js App Router (layout, metadata, page)
 components/          # ImageConverter, Dropzone, Settings, ResultPanel, ShareButton
-lib/                 # convertImage.ts (canvas conversion), site.ts (SEO config)
+lib/                 # convertImage.ts (canvas conversion + resize), site.ts (SEO config)
 public/              # og.png, robots.txt, sitemap.xml, icons
 scripts/             # generate-og.mjs (OG image generator)
 ```
