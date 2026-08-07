@@ -16,7 +16,7 @@ export default function ResultPanel({ converted, originalSize, format, shareUrl 
   return (
     <div
       className={`
-        absolute inset-0 z-20 flex flex-col items-stretch justify-center gap-4 p-5 sm:p-8 overflow-y-auto
+        absolute inset-0 z-20 flex flex-col items-stretch justify-center gap-4 p-5 sm:p-8 overflow-y-auto scroll-area lg:overscroll-contain
         bg-[#0b1120]/95 backdrop-blur-xl transition-opacity duration-300
         ${converted ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}
       `}
