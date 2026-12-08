@@ -69,3 +69,6 @@ The app builds to a fully static export (`output: "export"`) in `out/`. Deploy t
 - **Vercel / Netlify / any CDN:** point the host at the `out/` folder.
 
 The postbuild step writes `out/.nojekyll` automatically so GitHub Pages serves `_next/` assets correctly.
+
+---
+**Author & Keywords:** Arun Kumar (`aruninf`) · `arunandroid` · `androidarun` · `arun android` · `arundidauli` · `android arun` · `arun kumar`
